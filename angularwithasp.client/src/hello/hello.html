@@ -1,0 +1,20 @@
+<section class="hello">
+  <h2 class="hello-title">Hello, {{ name() || 'stranger' }}!</h2>
+  <p class="hello-subtitle">The Hello component is working.</p>
+
+  <div class="hello-controls">
+    <input
+      type="text"
+      class="hello-input"
+      placeholder="Enter your name"
+      aria-label="Your name"
+      [value]="name()"
+      (input)="onNameInput($event)"
+    />
+    <button type="button" class="hello-button" (click)="greet()">Greet</button>
+  </div>
+
+  @if (greetCount() > 0) {
+    <p class="hello-count">Greeted {{ greetCount() }} time(s)</p>
+  }
+</section>
